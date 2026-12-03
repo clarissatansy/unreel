@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import PhoneFrame from './components/PhoneFrame'
 import Sidebar from './components/Sidebar'
+import MobileStepSelect from './components/MobileStepSelect'
 import { DEFAULT_DATA, type AppData, type Screen } from './types'
 import OnbWelcome from './screens/OnbWelcome'
 import OnbLimit from './screens/OnbLimit'
@@ -121,10 +122,15 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#05070d] px-6 py-10">
-      <div className="mx-auto flex max-w-5xl items-start gap-10">
+    <div className="min-h-screen bg-[#05070d] px-4 py-6 sm:px-6 sm:py-10">
+      <div className="mx-auto flex max-w-5xl flex-col items-center gap-6 md:flex-row md:items-start md:justify-center md:gap-10">
+        <div className="w-full max-w-[340px] md:hidden">
+          <MobileStepSelect current={screen} onJump={setScreen} onReset={reset} />
+        </div>
         <PhoneFrame>{body}</PhoneFrame>
-        <Sidebar current={screen} onJump={setScreen} onReset={reset} />
+        <div className="hidden md:block">
+          <Sidebar current={screen} onJump={setScreen} onReset={reset} />
+        </div>
       </div>
     </div>
   )
